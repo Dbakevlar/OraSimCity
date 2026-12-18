@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OraSimCity</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #173441;
+      background: #e9f4f3;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header, main, footer { max-width: 1100px; margin: auto; padding: 1.5rem; }
+    header { padding-bottom: 0; }
+    h1 { margin: .2rem 0; font-size: clamp(2rem, 5vw, 3.5rem); }
+    h2 { margin-top: 0; }
+    p { line-height: 1.55; }
+    a { color: #075c6d; }
+    .eyebrow { color: #a1432f; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr); gap: 1.5rem; }
+    .city {
+      min-height: 380px;
+      padding: 2rem 1rem 3.5rem;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      gap: .6rem;
+      border: 2px solid #aacdc8;
+      border-radius: 1rem;
+      background: linear-gradient(to bottom, #bde8ed 0 70%, #8abf8c 70% 85%, #788b86 85%);
+    }
+    .building {
+      position: relative;
+      width: 23%;
+      min-width: 0;
+      padding: .8rem .25rem;
+      border: 3px solid #244e58;
+      border-radius: .4rem .4rem 0 0;
+      color: #173441;
+      font: inherit;
+      font-size: clamp(.75rem, 1.5vw, 1rem);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: inset 0 -12px 0 #0002, 0 6px 0 #526d65;
+    }
+    .building::before {
+      content: "";
+      display: block;
+      height: 45px;
+      margin: .3rem auto 1rem;
+      width: 70%;
+      background: repeating-linear-gradient(90deg, #d6f4f3 0 12px, transparent 12px 20px);
+      border: 2px solid #244e58;
+    }
+    .building:hover, .building[aria-pressed="true"] { transform: translateY(-8px); box-shadow: inset 0 -12px 0 #0002, 0 14px 0 #526d65; }
+    .building:focus-visible { outline: 4px solid #a1432f; outline-offset: 4px; }
+    .memory { height: 210px; background: #f3cb73; }
+    .processes { height: 160px; background: #e79c7c; }
+    .storage { height: 190px; background: #b6a8d7; }
+    .redo { height: 135px; background: #91c9b4; }
+    .details { padding: 1.5rem; background: white; border: 1px solid #aacdc8; border-radius: 1rem; }
+    .details strong { color: #a1432f; }
+    footer { padding-top: 0; font-size: .9rem; }
+    @media (max-width: 700px) {
+      .layout { grid-template-columns: 1fr; }
+      .city { min-height: 300px; padding: 1rem .5rem 2.5rem; gap: .3rem; }
+      .building { padding-inline: .1rem; font-size: .7rem; }
+      .memory { height: 180px; }
+      .processes { height: 135px; }
+      .storage { height: 160px; }
+      .redo { height: 115px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="eyebrow">Explore the database</span>
+    <h1>Welcome to OraSimCity</h1>
+    <p>A little city for exploring how Oracle Database works. Select a building to learn what happens inside.</p>
+  </header>
+  <main>
+    <div class="layout">
+      <section class="city" aria-label="Oracle database city">
+        <button class="building memory" type="button" aria-pressed="true" aria-controls="memory">Memory<br>Center</button>
+        <button class="building processes" type="button" aria-pressed="false" aria-controls="processes">Process<br>Station</button>
+        <button class="building storage" type="button" aria-pressed="false" aria-controls="storage">Storage<br>District</button>
+        <button class="building redo" type="button" aria-pressed="false" aria-controls="redo">Redo<br>Depot</button>
+      </section>
+      <aside class="details" aria-label="Building details" aria-live="polite">
+        <section id="memory">
+          <span class="eyebrow">Memory Center</span>
+          <h2>Shared city spaces</h2>
+          <p>The <strong>System Global Area (SGA)</strong> is shared memory for an Oracle instance. It includes the database buffer cache and shared pool.</p>
+          <p>Each server process also uses a <strong>Program Global Area (PGA)</strong> for private memory, such as session and work-area data.</p>
+        </section>
+        <section id="processes" hidden>
+          <span class="eyebrow">Process Station</span>
+          <h2>Keeping the city moving</h2>
+          <p>Oracle uses <strong>server processes</strong> to handle client requests and <strong>background processes</strong> to perform work for the instance.</p>
+          <p>For example, DBWn writes modified buffers to data files, while LGWR writes redo from the redo log buffer to online redo log files.</p>
+        </section>
+        <section id="storage" hidden>
+          <span class="eyebrow">Storage District</span>
+          <h2>Where the city keeps its data</h2>
+          <p>A database is divided logically into <strong>tablespaces</strong>, which contain segments such as tables and indexes.</p>
+          <p>Tablespaces are backed by physical <strong>data files</strong>, where database data is stored.</p>
+        </section>
+        <section id="redo" hidden>
+          <span class="eyebrow">Redo Depot</span>
+          <h2>A record of change</h2>
+          <p>Oracle records change information in <strong>redo</strong>. The online redo log helps recover changes after an instance failure.</p>
+          <p>In <strong>ARCHIVELOG</strong> mode, filled online redo log files can be archived, supporting recovery beyond the available online logs when combined with appropriate backups.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <p>Inspired by Nikolay's <a href="https://nikolays.github.io/PGSimCity/">PGSimCity</a> and dedicated to Adrian Tan at Redgate. Made for the community to explore.</p>
+  </footer>
+  <script>
+    const buildings = document.querySelectorAll('.building');
+    buildings.forEach((building) => {
+      building.addEventListener('click', () => {
+        buildings.forEach((item) => {
+          const selected = item === building;
+          item.setAttribute('aria-pressed', String(selected));
+          document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
