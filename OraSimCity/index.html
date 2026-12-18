@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OraSimCity: how Oracle multitenant works, in 3D</title>
+<meta name="claude:search" content="OraSimCity is an interactive 3D city that shows how an Oracle multitenant database works: CDB, PDBs, SGA, PGA, background processes, redo and data files. Visitors click buildings, trace a SQL statement, run failure scenarios, change parameters and watch wait events live. Bright toy-city look with a night mode. Similar to PGSimCity, for Oracle.">
+<meta name="description" content="Walk through an Oracle container database. Watch SQL move through the SGA, PGA, redo and PDB data files, break things, and fix them.">
+<meta property="og:title" content="OraSimCity"><meta property="og:description" content="How Oracle multitenant works, as a living 3D city. By DBAKevlar."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c9402c'/%3E%3Cpath d='M6 26V14h6v12M13 26V7h7v19M21 26V17h5v9' fill='%23fff7ea'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+<div id="labels" aria-hidden="true"></div>
+<div id="tip" hidden></div>
+
+<header>
+  <button id="brand" title="Back to the overview (H)"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#c9402c"/><path d="M6 26V14h6v12M13 26V7h7v19M21 26V17h5v9" fill="#fff7ea"/></svg><b>OraSimCity</b></button>
+  <nav aria-label="Main">
+    <button data-open="scenarios">Break it</button>
+    <button data-open="trace">Trace SQL</button>
+    <button data-open="controls">Controls</button>
+    <button data-open="places">Places</button>
+    <button id="tour">Tour</button>
+  </nav>
+  <div class="tools">
+    <button id="night" title="Day or night (N)" aria-label="Day or night"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
+    <button id="tags" title="Labels (L)" aria-label="Labels" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 4h9l9 9-8 8-10-9Z"/><circle cx="8" cy="8.5" r="1.6" class="hole"/></svg></button>
+    <button id="helpb" title="Help (?)" aria-label="Help">?</button>
+  </div>
+</header>
+
+<aside id="left" hidden aria-live="off"><div class="head"><h2 id="lt"></h2><button class="x" data-close="left" aria-label="Close">&times;</button></div><div class="body" id="lb"></div></aside>
+<aside id="right" hidden><div class="head"><h2 id="rt"></h2><button class="x" data-close="right" aria-label="Close">&times;</button></div><div class="body" id="rb"></div></aside>
+
+<section id="coach" hidden aria-live="polite"><div class="ctop"><span id="cn"></span><button class="x" id="cx" aria-label="Close">&times;</button></div><h3 id="ct"></h3><p id="cp"></p><div id="cs"></div><div class="cbtn" id="cb"></div></section>
+
+<footer>
+  <div class="play">
+    <button id="pause" aria-label="Pause"></button>
+    <button id="speed" title="Simulation speed">1&times;</button>
+  </div>
+  <div class="view" role="group" aria-label="Show one container" id="view"></div>
+  <div class="chart"><canvas id="ash" aria-label="Average active sessions by wait class"></canvas></div>
+  <ol class="top" id="ev" aria-label="Top wait events"></ol>
+  <dl class="stats" id="st"></dl>
+  <div class="alog" id="al" aria-label="Alert log"></div>
+  <button id="more" aria-expanded="false" aria-label="Show activity details">Activity</button>
+</footer>
+
+<div id="boot">
+  <div class="card">
+    <h1>OraSimCity</h1>
+    <p class="lead">One Oracle instance, one container database, and the pluggable databases that share it. Watch SQL travel through memory to disk. Then break it, and fix it.</p>
+    <div class="go"><button id="go" class="pri">Explore the city</button><button id="gotour">Take the tour</button></div>
+    <p class="fine">A teaching model by <a href="https://dbakevlar.com/">DBAKevlar</a>, not a running database. Numbers and timing are scaled. Inspired by <a href="https://nikolays.github.io/PGSimCity/">PGSimCity</a> by Nikolay Samokhvalov.</p>
+    <p class="fine">Independent and non-commercial. Not affiliated with or endorsed by Oracle or Electronic Arts. Oracle is a trademark of Oracle Corporation. SimCity is a trademark of Electronic Arts Inc.</p>
+  </div>
+</div>
+<dialog id="help"></dialog>
+<noscript><p class="nojs">OraSimCity needs JavaScript.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
